@@ -1,23 +1,20 @@
 import 'package:flutter/material.dart';
 
-import 'calculadoraJurosCompostos.dart'; 
+import 'calculadoraJurosCompostos.dart';
 import 'widgetsProprios.dart';
-
 
 void main() {
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Calculadora de Juros Compostos',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: ThemeData(primarySwatch: Colors.blue),
       home: const CalculadoraJurosCompostosTela(),
       debugShowCheckedModeBanner: false,
     );
@@ -25,13 +22,15 @@ class MyApp extends StatelessWidget {
 }
 
 class CalculadoraJurosCompostosTela extends StatefulWidget {
-  const CalculadoraJurosCompostosTela({Key? key}) : super(key: key);
+  const CalculadoraJurosCompostosTela({super.key});
 
   @override
-  _CalculadoraJurosCompostosTelaState createState() => _CalculadoraJurosCompostosTelaState();
+  _CalculadoraJurosCompostosTelaState createState() =>
+      _CalculadoraJurosCompostosTelaState();
 }
 
-class _CalculadoraJurosCompostosTelaState extends State<CalculadoraJurosCompostosTela> {
+class _CalculadoraJurosCompostosTelaState
+    extends State<CalculadoraJurosCompostosTela> {
   // variáveis para controlar os campos de entrada
   // serve para pegar o valor digitado e controlar o valor do input
   final TextEditingController controladorValorInicial = TextEditingController();
@@ -43,7 +42,8 @@ class _CalculadoraJurosCompostosTelaState extends State<CalculadoraJurosComposto
   double montanteFinal = 0.0;
   double jurosTotais = 0.0;
 
-  bool resultadosVisiveis = false; // controla se o componente de resultados deve ser exibido
+  bool resultadosVisiveis =
+      false; // controla se o componente de resultados deve ser exibido
 
   void calcularJuros() {
     // pegar os valores dos campos
@@ -52,8 +52,13 @@ class _CalculadoraJurosCompostosTelaState extends State<CalculadoraJurosComposto
     int tempoMeses = int.parse(controladorTempoMeses.text);
 
     // Calcular juros compostos
-    setState(() { // função padrão do flutter para atualizar a interface
-      montantesPorMes = calcularJurosCompostosMensais(valorInicial, taxaJurosMensal, tempoMeses);
+    setState(() {
+      // função padrão do flutter para atualizar a interface
+      montantesPorMes = calcularJurosCompostosMensais(
+        valorInicial,
+        taxaJurosMensal,
+        tempoMeses,
+      );
       montanteFinal = montantesPorMes.isNotEmpty ? montantesPorMes.last : 0.0;
       jurosTotais = montanteFinal - valorInicial;
       resultadosVisiveis = true;
@@ -61,7 +66,8 @@ class _CalculadoraJurosCompostosTelaState extends State<CalculadoraJurosComposto
   }
 
   void limparTodosCampos() {
-    setState(() { // função padrão do flutter para atualizar a interface
+    setState(() {
+      // função padrão do flutter para atualizar a interface
       controladorValorInicial.clear();
       controladorTaxaJuros.clear();
       controladorTempoMeses.clear();
@@ -78,14 +84,17 @@ class _CalculadoraJurosCompostosTelaState extends State<CalculadoraJurosComposto
       appBar: AppBar(
         title: const Text('Calculadora de Juros Compostos'),
         backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,// co do texto do nav
+        foregroundColor: Colors.white, // co do texto do nav
       ),
-      body: SingleChildScrollView( // widget que permite rolar a tela se o conteúdo for maior que a tela
+      body: SingleChildScrollView(
+        // widget que permite rolar a tela se o conteúdo for maior que a tela
         padding: const EdgeInsets.all(20.0), // espaçamento interno
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch, // estica os filhos para ocupar a largura maxima
+          crossAxisAlignment: CrossAxisAlignment
+              .stretch, // estica os filhos para ocupar a largura maxima
           children: [
-            const Text( // primeiro elemento da coluna é o título
+            const Text(
+              // primeiro elemento da coluna é o título
               'Simule seu Investimento',
               style: TextStyle(
                 fontSize: 24,
@@ -94,7 +103,9 @@ class _CalculadoraJurosCompostosTelaState extends State<CalculadoraJurosComposto
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 30), // margin entre o título e os campos abaixo
+            const SizedBox(
+              height: 30,
+            ), // margin entre o título e os campos abaixo
 
             InputNumerico(
               controller: controladorValorInicial,
@@ -113,11 +124,11 @@ class _CalculadoraJurosCompostosTelaState extends State<CalculadoraJurosComposto
               placeholder: 'Tempo (meses)',
             ),
             const SizedBox(height: 30), // espaçamento antes dos botões
-
             // botões
             Row(
               children: [
-                Expanded( // faz o botão ocupar todo o espaço disponível
+                Expanded(
+                  // faz o botão ocupar todo o espaço disponível
                   child: BotaoPersonalizado(
                     texto: 'Calcular',
                     onPressed: calcularJuros,
@@ -134,13 +145,15 @@ class _CalculadoraJurosCompostosTelaState extends State<CalculadoraJurosComposto
               ],
             ),
             const SizedBox(height: 30),
-            if (resultadosVisiveis) ...[ // só mostra os resultados se essa variável for true
-              Container( //  widget container para estilizar o componente de resultados
+            if (resultadosVisiveis) ...[
+              // só mostra os resultados se essa variável for true
+              Container(
+                //  widget container para estilizar o componente de resultados
                 padding: const EdgeInsets.all(20), // espaçamento interno
                 decoration: BoxDecoration(
                   color: Colors.green[50],
                   borderRadius: BorderRadius.circular(15),
-                  border: Border.all(color: Colors.green[300]!), 
+                  border: Border.all(color: Colors.green[300]!),
                 ),
                 child: Column(
                   children: [
@@ -153,9 +166,9 @@ class _CalculadoraJurosCompostosTelaState extends State<CalculadoraJurosComposto
                       ),
                     ),
                     const SizedBox(height: 15),
-                    
+
                     Text(
-                      'Valor Final: R\$ ${montanteFinal.toStringAsFixed(2)}', 
+                      'Valor Final: R\$ ${montanteFinal.toStringAsFixed(2)}',
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -163,13 +176,14 @@ class _CalculadoraJurosCompostosTelaState extends State<CalculadoraJurosComposto
                       ),
                     ),
                     const SizedBox(height: 10),
-                    
+
                     Text(
                       'Juros Ganhos: R\$ ${jurosTotais.toStringAsFixed(2)}',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
-                        color: Colors.green[700], //green[700] para um verde mais escuro
+                        color: Colors
+                            .green[700], //green[700] para um verde mais escuro
                       ),
                     ),
                   ],
@@ -186,7 +200,8 @@ class _CalculadoraJurosCompostosTelaState extends State<CalculadoraJurosComposto
                     border: Border.all(color: Colors.blue[300]!),
                   ),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,// alinha o texto à esquerda
+                    crossAxisAlignment:
+                        CrossAxisAlignment.start, // alinha o texto à esquerda
                     children: [
                       Text(
                         'Evolução Mensal',
@@ -197,21 +212,29 @@ class _CalculadoraJurosCompostosTelaState extends State<CalculadoraJurosComposto
                         ),
                       ),
                       const SizedBox(height: 15),
-                      Container(// container com altura fixa e scroll interno para os meses
+                      SizedBox(
+                        // container com altura fixa e scroll interno para os meses
                         height: 200,
-                        child: ListView.builder( // construtor de listas dinâmicas
-                          itemCount: montantesPorMes.length,// número de itens na lista
-                          itemBuilder: (context, index) { // função que constrói cada item da lista
+                        child: ListView.builder(
+                          // construtor de listas dinâmicas
+                          itemCount: montantesPorMes
+                              .length, // número de itens na lista
+                          itemBuilder: (context, index) {
+                            // função que constrói cada item da lista
                             return Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 5), // espaçamento entre os itens
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 5,
+                              ), // espaçamento entre os itens
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween, // espaça os textos para as extremidades
+                                mainAxisAlignment: MainAxisAlignment
+                                    .spaceBetween, // espaça os textos para as extremidades
                                 children: [
                                   Text(
                                     'Mês ${index + 1}:', // começa do mês ser 1 e não 0
                                     style: const TextStyle(
                                       fontSize: 16,
-                                      fontWeight: FontWeight.w500, // peso da fonte médio
+                                      fontWeight: FontWeight
+                                          .w500, // peso da fonte médio
                                     ),
                                   ),
                                   Text(
@@ -239,8 +262,9 @@ class _CalculadoraJurosCompostosTelaState extends State<CalculadoraJurosComposto
   }
 
   @override
-  void dispose() {// libera os controladores quando a tela é destruída
-                  // free(variavel)
+  void dispose() {
+    // libera os controladores quando a tela é destruída
+    // free(variavel)
     controladorValorInicial.dispose();
     controladorTaxaJuros.dispose();
     controladorTempoMeses.dispose();
